@@ -260,19 +260,19 @@
     }, 450);
   }
 
+  var lastStep = 0;
   function step(n){
+    lastStep = Date.now();
     clearTimeout(timer);
     if (n === 1){
       emojiBurst(['🎈','✨','💌'], 14);
       show(1);
       setTimeout(function(){ emojiRain(['🙈','💩','😬','🤡','😳','🤦‍♂️'], 18, 3400); }, 500);
       tapHint.style.display = 'block';
-      timer = setTimeout(function(){ step(2); }, TEMPO.frase1);
     } else if (n === 2){
       emojiBurst(['😬','💩','🙈','😅'], 16);
       show(2);
       setTimeout(function(){ emojiRain(['👀','🤞','🙏','🥺'], 12, 3000); }, 400);
-      timer = setTimeout(function(){ step(3); }, TEMPO.pero);
     } else if (n === 3){
       emojiBurst(['🎉','🥳','🎂','🎁','🎈','🇦🇷','🇧🇷'], 26);
       show(3);
@@ -342,7 +342,8 @@
 
   // tocar na tela pula para a próxima frase (só nas telas 1 e 2)
   $('intro').addEventListener('click', function(){
-    if (current === 1 || current === 2) step(current + 1);
+    // só passa quando ela toca; ignora toque duplo durante a transição
+    if ((current === 1 || current === 2) && Date.now() - lastStep > 900) step(current + 1);
   });
 
   $('giftBtn').addEventListener('click', function(e){
